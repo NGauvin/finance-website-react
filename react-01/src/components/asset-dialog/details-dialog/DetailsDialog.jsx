@@ -35,6 +35,7 @@ const DetailsDialog = (props) => {
                 <div className="dialog-actions">
                     <button className="btn btn-gold" onClick={openLightbox}>View Larger Picture</button>
                     <button className="btn btn-outline" onClick={props.show_edit}>Edit</button>
+                    <button className="btn btn-outline" onClick={props.show_delete}>Delete</button>
                 </div>
             </div>
 

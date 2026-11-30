@@ -2,6 +2,7 @@ import "./AssetDialog.css";
 import {useState} from "react";
 import DetailsDialog from "./details-dialog/DetailsDialog";
 import EditDialog from "./edit-dialog/EditDialog";
+import DeleteDialog from "./delete-dialog/DeleteDialog";
 
 const AssetDialog = (props) => {
     const [showContent, setShowContent] = useState("details");
@@ -12,6 +13,10 @@ const AssetDialog = (props) => {
 
     const showEdit = () => {
         setShowContent("edit");
+    };
+
+    const showDelete = () => {
+        setShowContent("delete");
     };
 
     return (
@@ -28,8 +33,9 @@ const AssetDialog = (props) => {
                         typicalReturn={props.typicalReturn}
                         liquidity={props.liquidity}
                         description={props.description}
-                        show_edit={showEdit} />
-                ) : (
+                        show_edit={showEdit}
+                        show_delete={showDelete} />
+                ) : showContent === "edit" ? (
                     <EditDialog
                         _id={props._id}
                         name={props.name}
@@ -40,6 +46,12 @@ const AssetDialog = (props) => {
                         liquidity={props.liquidity}
                         description={props.description}
                         update_asset={props.update_asset}
+                        show_details={showDetails} />
+                ) : (
+                    <DeleteDialog
+                        _id={props._id}
+                        name={props.name}
+                        remove_asset={props.remove_asset}
                         show_details={showDetails} />
                 )}
             </div>

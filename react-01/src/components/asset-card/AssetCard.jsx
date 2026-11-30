@@ -51,6 +51,7 @@ const AssetCard = (props) => {
                     liquidity={props.liquidity}
                     description={props.description}
                     update_asset={props.update_asset}
+                    remove_asset={props.remove_asset}
                     close_dialog={hideDetails} />}
         </>
     );

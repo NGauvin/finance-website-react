@@ -23,6 +23,18 @@ const Alternatives = () => {
         setAssets((assets)=>assets.map((asset)=>(asset._id === updatedAsset._id ? updatedAsset : asset)));
     };
 
+    const removeAssetFromList = (id) => {
+        setAssets((assets)=>{
+            const newList = [];
+            assets.forEach((asset)=>{
+                if (asset._id !== id) {
+                    newList.push(asset);
+                }
+            });
+            return newList;
+        });
+    };
+
     //after the page has loaded
     useEffect(()=>{
         const loadAssets = async()=>{
@@ -100,7 +112,8 @@ const Alternatives = () => {
                                 typicalReturn={asset.typical_return}
                                 liquidity={asset.liquidity}
                                 description={asset.description}
-                                update_asset={updateAssetInList} />
+                                update_asset={updateAssetInList}
+                                remove_asset={removeAssetFromList} />
                         ))}
                     </div>
 
